@@ -1,4 +1,4 @@
-# FHE-related publications authored or co-authored by members of CEA-LIST crypto group#
+# FHE-related publications authored or co-authored by members of CEA-LIST crypto group
 
 * I. Chillotti, M. Georgieva and N. Gama and M. Izabachène, “Improving TFHE: faster packed homomorphic operations and efficient circuit bootstrapping”, Proceedings of Asiacrypt’17, LNCS 10624, pp. 377-408, 2017 ([DOI](https://doi.org/10.1007/978-3-319-70694-8_14), [Cryptology ePrint](https://eprint.iacr.org/2017/430)).
 
