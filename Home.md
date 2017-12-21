@@ -1,4 +1,4 @@
-#Cingulata#
+# Cingulata #
 Cingulata (pronounced "tchingulata") is a open-source compiler toolchain and runtime environnement (RTE) for running C++ programs over encrypted data by means of Fully Homomorphic Encryption (FHE) techniques. It is (so far) primarily developed by [CEA LIST](http://www-list.cea.fr/en/) but its development is open to community contributors.
 
 Formerly known as Armadillo, Cingulata provides some very nice features for harnessing the power of FHE computations:
@@ -13,7 +13,7 @@ In its current form, the Cingulata front-end transforms input code written in C+
 
 For the first release, the available FHE library is a custom implementation of [Fan-Vercauteren](https://eprint.iacr.org/2012/144) original cryptosystem (without the bootstrapping step). 
 
-##Usage##
+## Usage ##
 
 ### Installation guide ###
 If you would like to compile and use Cingulata, please refer to the [manual](install_os) page. It contains important guidelines about installing Cingulata and the required dependencies, a list of tests you may want to look at as well as some general comments about the issues you may encounter.
@@ -22,15 +22,15 @@ If you would like to compile and use Cingulata, please refer to the [manual](ins
 All application examples along with a short description for each test are located in the tests directory. 
 Also you may want to look at our [tutorial page](tutorial_hello) for writing, executing and testing your first program with Cingulata.
 
-##Roadmap##
+## Roadmap ##
 This the first open-source version of the toolchain and we are more than willing to make it live and extend it with further developments. Besides adding as much example programs as possible, the top of our to do list is writing additional backends for other (low-level) FHE librairies, particular for [TFHE](https://github.com/tfhe/tfhe) (planned mid-2017) and [SEAL](http://sealcrypto.org/).
 
 Our list of [publications](references) also gives a glimpse at some of the things to come... 
 
-##License##
+## License ##
 Cingulata is released under the [CeCILL-C](licenseContent) license, a free software license adapted to both international and French legal matters that is fully compatible with the FSF's GNU/LGPL license.
 
-##References##
+## References ##
 For more information about this toolchain and what can be achieved when using it, please check the page with the related [publications](references).
 
 ## Acknowledgments ##
