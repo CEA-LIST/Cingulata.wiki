@@ -1,6 +1,6 @@
-#Installation#
+# Installation #
 
-##Prerequisites##
+## Prerequisites ##
 
 **Debian (version tested 9.2.1) and Ubuntu (version tested 16.04.3)** 
 
@@ -93,7 +93,7 @@ sudo pacman -S python-pip
 
 
 
-## Getting the sources##
+## Getting the sources ##
 If you don't have yet installed git, use the following command Debian or Ubuntu :
 
 ```
