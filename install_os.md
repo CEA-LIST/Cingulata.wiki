@@ -7,7 +7,7 @@
 To build and install Cingulata, you will need to have installed the following packages:
 
 * flint
-* libxml2-dev, libpugixml-dev and libreadline-dev
+* libxml2-dev and libpugixml-dev
 * cmake
 * mercurial
 * libboost-program-options-dev and libboost-graph-dev
