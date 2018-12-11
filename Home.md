@@ -13,6 +13,10 @@ In its current form, the Cingulata front-end transforms input code written in C+
 
 For the first release, the available FHE library is a custom implementation of [Fan-Vercauteren](https://eprint.iacr.org/2012/144) original cryptosystem (without the bootstrapping step). 
 
+## Headlight ##
+
+Cingulata is now automatically interfaced with the [lwe-estimator](https://bitbucket.org/malb/lwe-estimator) via its [CinguParam submobule](https://github.com/CEA-LIST/CinguParam) to follow new cryptanalysis results when estimating BFV parameters security (however, note that better security generally comes at higher computing costs, just like greater powers come with greater responsibilities :smile:). 
+
 ## Usage ##
 
 ### Installation guide ###
