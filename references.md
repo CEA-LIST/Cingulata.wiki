@@ -1,5 +1,7 @@
 # FHE-related publications authored or co-authored by members of CEA-LIST crypto group
 
+* S. Carpov, M. Izabachène, V. Mollimard, "New Techniques for Multi-value Input Homomorphic Evaluation and Applications", 2019 Cryptographers’ Track at the RSA Conference.
+
 * D. Nokam Kuate, S. Canard and R. Sirdey, "Towards video compression in the encrypted domain: a case-study on the H264 and HEVC macroblock processing pipeline", Proceedings of the 17th International Conference on Cryptology and Network Security, LNCS 11124:109-129, 2018 ([doi:10.1007/978-3-030-00434-7_6](https://doi.org/10.1007/978-3-030-00434-7_6)).
 
 * J. Cathébras, A. Carbon, P. Milder, R. Sirdey and N. Ventroux, "Data flow oriented hardware design of RNS-based polynomial multiplication for SHE acceleration", IACR Transactions on Cryptographic Hardware and Embedded Systems, 3:69:88, 2018 ( [doi:10.13154/tches.v2018.i3.69-88](https://doi.org/10.13154/tches.v2018.i3.69-88)).
@@ -9,8 +11,6 @@
 * K. Singh, R. Sirdey and S. Carpov, "Practical personalized genomics in the encrypted domain", Proceedings of the 3rd IEEE International Conference on Fog and Edge Mobile Computing, pp. 139-146, 2018 ([doi:10.1109/FMEC.2018.8364056](https://doi.org/10.1109/FMEC.2018.8364056)).
 
 * O. Stan, M.-H. Zayani, R. Sirdey, A. Ben Hamida, A. Ferreira Leite and M. Mziou-Sellami, "A new crypto-classifier service for energy efficiency in smart cities", Proceedings of the 7th International Conference on Smart Cities and Green ICT Systems, pp. 78-88, 2018 ([doi:10.5220/0006697500780088](http://dx.doi.org/10.5220/0006697500780088)).
-
-* S. Carpov, M. Izabachène, V. Mollimard, "New Techniques for Multi-value Input Homomorphic Evaluation and Applications", 2019 Cryptographers’ Track at the RSA Conference.
 
 * K. Singh, R. Sirdey and S. Carpov, "Practical personalized genomics in the encrypted domain", 2018 Third International Conference on Fog and Mobile Edge Computing (FMEC), Barcelona, Spain, 2018, pp. 139-146.
 
