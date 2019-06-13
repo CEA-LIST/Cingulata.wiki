@@ -51,7 +51,7 @@ More precisely:
 
 Suppose now that you want to run your first -- *homomorphic hello world* -- test.
 
-#### B/FV mode
+#### B/FV mode ####
 
 You can do it directly using the following docker command:
 
@@ -123,7 +123,7 @@ Output decryption
 ```
 So the decrypted result is 8, since the test `hello` performs a simple addition of two integers: 5 and 3!
 
-#### TFHE mode
+#### TFHE mode ####
 
 Running the hello world application with TFHE crypto-system is almost the same in Cingulata.
 Use the following docker command:
@@ -147,7 +147,7 @@ Output decryption
 
 If you want to go further and see how you can write and execute a program using Cingulata, check our [tutorial page](tutorial_hello).
 
-## Cingulata B/FV mode -- default security values
+## Cingulata B/FV mode -- default security values ##
 
  * BKZ reduction model cost defaults to bkz_sieve.
  * Required minimum security defaults to 128.
@@ -159,7 +159,7 @@ Database values are given at:
 https://github.com/CEA-LIST/CinguParam/wiki#database-values
 
 
-### selectParams.sh
+### selectParams.sh ###
 
 * Location: runtime/fhe\_fv/script/
 * Usage: The script is called during build phase.
@@ -169,12 +169,12 @@ https://github.com/CEA-LIST/CinguParam/wiki#database-values
   * BKZ reduction model cost
   * required security level lambda
 
-### Default value
+### Default value ###
 There are two modes of selection : static (default value) and interactive. Both are described below.
 The mode is hard-coded in selectParams.sh.
 You can modify it manually.
 
-### Static mode
+### Static mode ###
 
 If no parameter set is found with given constraints, it establishes the list of parameter sets in the database with:
 * given multiplicative depth
@@ -183,7 +183,7 @@ If no parameter set is found with given constraints, it establishes the list of 
 
 It picks a parameter set into it. If the list is empty, it switches to the interactive mode.
 
-### Interactive mode
+### Interactive mode ###
 
 If no parameter set is found with given constraints, it lets the user select with `yad` tool, a parameter set in the database. It is flexible, the user can modify the three constraints.
 
