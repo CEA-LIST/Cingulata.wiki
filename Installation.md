@@ -1,11 +1,12 @@
-## Prerequisites ##
+# Prerequisites
 
 A docker file is provided to ease the installation of Cingulata.
 The following steps suppose that you have a functional docker installation.
 For more details about docker and its installation steps refer to [docker install](https://docs.docker.com/install).
 
+# Compilatation
 
-## Cingulata with B/FV backend compilation ##
+## Cingulata with B/FV backend
 
 Build a docker image with packages required for Cingulata in B/FV mode build:
 ```sh
@@ -24,7 +25,7 @@ So each time you modify Cingulata code you should call this command to recompile
 After this step, in the current directory a folder `build_bfv` is created.
 This folder contains compilation outputs and artifacts.
 
-## Cingulata with TFHE library backend compilation ##
+## Cingulata with TFHE library backend
 
 Cingulata in TFHE mode is compiled equivalently:
 
@@ -35,7 +36,7 @@ docker run -it --rm -v $(pwd):/cingu cingulata:tfhe
 
 Similarly, a folder `build_tfhe` is created containing compilation outputs and artifacts.
 
-## Run your first homomorphic encryption application ##
+# Run your first homomorphic encryption application
 
 Congratulations!
 If you arrived at this point, you successfully installed Cingulata and are ready to take at look at our examples.
@@ -51,7 +52,7 @@ More precisely:
 
 Suppose now that you want to run your first -- *homomorphic hello world* -- test.
 
-#### B/FV mode ####
+## B/FV mode
 
 You can do it directly using the following docker command:
 
@@ -123,7 +124,7 @@ Output decryption
 ```
 So the decrypted result is 8, since the test `hello` performs a simple addition of two integers: 5 and 3!
 
-#### TFHE mode ####
+## TFHE mode
 
 Running the hello world application with TFHE crypto-system is almost the same in Cingulata.
 Use the following docker command:
@@ -147,21 +148,29 @@ Output decryption
 
 If you want to go further and see how you can write and execute a program using Cingulata, check our [tutorial page](tutorial_hello).
 
-## Cingulata B/FV mode -- default security values ##
+## Cingulata B/FV mode -- default security values
 
  * BKZ reduction model cost defaults to bkz_sieve.
  * Required minimum security defaults to 128.
 
 These values are CMake cache entries.
-Use instruction `cmake -DUSE_BFV=ON -DMIN_SECU=192 -DMODEL=bkz_enum .. ` instead of `cmake -DUSE_BFV=ON ..` in Cingulata B/FV dockerfile `Dockerfile.bfv` to change security level.
+To change the default security level, replace line
+```
+cmake -DUSE_BFV=ON ..
+```
+in Cingulata B/FV dockerfile `Dockerfile.bfv` with
+```
+cmake -DUSE_BFV=ON -DMIN_SECU=192 -DMODEL=bkz_enum ..
+```
+
 
 Database values are given at:
 https://github.com/CEA-LIST/CinguParam/wiki#database-values
 
 
-### selectParams.sh ###
+### selectParams.sh
 
-* Location: runtime/fhe\_fv/script/
+* Location: `runtime/fhe\_fv/script`
 * Usage: The script is called during build phase.
 * Goal: It searches for a parameter set in the database suited for three constraints:
 
@@ -169,12 +178,12 @@ https://github.com/CEA-LIST/CinguParam/wiki#database-values
   * BKZ reduction model cost
   * required security level lambda
 
-### Default value ###
+### Default value
 There are two modes of selection : static (default value) and interactive. Both are described below.
-The mode is hard-coded in selectParams.sh.
+The mode is hard-coded in `selectParams.sh`.
 You can modify it manually.
 
-### Static mode ###
+### Static mode
 
 If no parameter set is found with given constraints, it establishes the list of parameter sets in the database with:
 * given multiplicative depth
@@ -183,7 +192,7 @@ If no parameter set is found with given constraints, it establishes the list of 
 
 It picks a parameter set into it. If the list is empty, it switches to the interactive mode.
 
-### Interactive mode ###
+### Interactive mode
 
 If no parameter set is found with given constraints, it lets the user select with `yad` tool, a parameter set in the database. It is flexible, the user can modify the three constraints.
 
