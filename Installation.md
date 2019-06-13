@@ -1,182 +1,166 @@
 ## Prerequisites ##
 
-**Debian (version tested 9.2.1) and Ubuntu (version tested 16.04.3)**
-
-To build and install Cingulata, you will need to have installed the following packages:
-
-* flint
-* libxml2-dev and libpugixml-dev
-* cmake
-* mercurial
-* libboost-program-options-dev and libboost-graph-dev
-* yad
+A docker file is provided to ease the installation of Cingulata.
+The following steps suppose that you have a functional docker installation.
+For more details about docker and its installation steps refer to [docker install](https://docs.docker.com/install).
 
 
-In order to be sure that your list of packages is up-to-date, we recommend you to do:
+## Cingulata with B/FV backend compilation ##
 
-```sh
-sudo apt-get update
-```
+Build a docker image with packages required for Cingulata in B/FV mode build:
 
-To install the above common packages, run on the command line:
-```sh
+`docker build -t cingulata:bfv -f Dockerfile.bfv --build-arg uid=$(id -u) .`
 
-sudo apt-get install libflint-dev libmpfr-dev
+Create a container from `cingulata:bfv` image with current folder as a docker volume
+  and run it with no command:
 
-sudo apt-get install libxml2-dev
-sudo apt-get install libpugixml-dev
-sudo apt-get install libreadline-dev
+`docker run -it --rm -v $(pwd):/cingu cingulata:bfv`
 
-sudo apt-get install cmake
+The default command of this docker image compiles Cingulata and all its tests.
+So each time you modify Cingulata code you should call this command to recompile the changes.
 
-sudo apt-get install mercurial
+After this step, in the current directory a folder `build_bfv` is created.
+This folder contains compilation outputs and artifacts.
 
-sudo apt-get install libboost-program-options-dev
-sudo apt-get install libboost-graph-dev
-sudo apt-get install yad
-```
+## Cingulata with TFHE library backend compilation ##
 
-
-For the runtime, you will also need to install python3 modules networks and mpmath:
-
-```sh
-sudo apt-get install python3-networkx
-sudo apt-get install python3-mpmath
+Cingulata in TFHE mode is compiled equivalently:
 
 ```
-
-**Archlinux**
-
-To build and install Cingulata, you will need to have installed the following packages:
-
-* flint
-* mpfr
-* libxml2
-* pugixml
-* cmake
-* mercurial
-* boost and  boost-libs
-* yad (AUR package)
-
-
-You can run  the following commands:
-
-
-
-```sh
-
-sudo pacman -S cmake
-sudo pacman -S mpfr
-sudo pacman -S flint
-
-sudo pacman -S mercurial
-sudo pacman -S pugixml
-sudo pacman -S libxml2
-sudo pacman -S boost
-sudo pacman -S boost-libs
-sudo pacman -S xxd
+docker build -t cingulata:tfhe -f Dockerfile.tfhe --build-arg uid=$(id -u) .
+docker run -it --rm -v $(pwd):/cingu cingulata:tfhe
 ```
 
-For the runtime, you will also need to install python3 modules networks numpy and mpmath :
+Similarly, a folder `build_tfhe` is created containing compilation outputs and artifacts.
+
+## Run your first homomorphic encryption application ##
+
+Congratulations!
+If you arrived at this point, you successfully installed Cingulata and are ready to take at look at our examples.
+Their input codes and the running scripts are situated in the `tests` directory.
+More precisely:
+
+  * `tests/bfv` -- tests using B/FV homomorphic encryption scheme
+
+  * `tests/tfhe` -- tests using TFHE homomorphic encryption library
+
+  * `tests/old_bfv` -- tests using B/FV homomorphic encryption scheme and the old circuit front-end (these tests will be removed in next release)
+
+
+Suppose now that you want to run your first -- *homomorphic hello world* -- test.
+
+#### B/FV mode
+
+You can do it directly using the following docker command:
 
 ```sh
-
-sudo pacman -S python-networkx
-sudo pacman -S python-mpmath
-sudo pacman -S python-numpy
-sudo pacman -S python-pip
+docker run -it --rm -v $(pwd):/cingu cingulata:bfv bash -c "cd build_bfv/tests/bfv/hello && bash run.sh"
 ```
 
-For yad, clone the [AUR repository](https://aur.archlinux.org/packages/yad/):
+Or...
+
+You can enter the docker containter:
+
+`docker run -it --rm -v $(pwd):/cingu cingulata:bfv bash`
+
+You should go to the corresponding directory from `build_bfv/tests/bfv`:
+```sh
+cd build_bfv/tests/bfv/hello
+```
+
+And finally, execute the test:
+```sh
+bash run.sh
+```
+
+In both cases and if all went well, you should obtain an execution trace similar to the one below:
+
+```
+FHE key generation
+Input encryption
+Command line arguments:
+FHE parameters file fhe_params.xml
+Public key file fhe_key.pk
+Encrypting message [1] into file input/i:a_0.ct
+Encrypting message [0] into file input/i:a_1.ct
+Encrypting message [1] into file input/i:a_2.ct
+Encrypting message [0] into file input/i:a_3.ct
+Encrypting message [0] into file input/i:a_4.ct
+Encrypting message [0] into file input/i:a_5.ct
+Encrypting message [0] into file input/i:a_6.ct
+Encrypting message [0] into file input/i:a_7.ct
+Command line arguments:
+FHE parameters file fhe_params.xml
+Public key file fhe_key.pk
+Encrypting message [1] into file input/i:b_0.ct
+Encrypting message [1] into file input/i:b_1.ct
+Encrypting message [0] into file input/i:b_2.ct
+Encrypting message [0] into file input/i:b_3.ct
+Encrypting message [0] into file input/i:b_4.ct
+Encrypting message [0] into file input/i:b_5.ct
+Encrypting message [0] into file input/i:b_6.ct
+Encrypting message [0] into file input/i:b_7.ct
+Homomorphic execution...
+Total execution real time 4.66193 seconds
+CPU time:
+READ time 0.0661443 seconds, #execs 16
+COPY time 0.0380457 seconds, #execs 71
+XOR gates execution time 0.0448051 seconds, #execs 24
+NOT gates execution time 0.0138237 seconds, #execs 20
+AND gates execution time 4.17691 seconds, #execs 18
+OR gates execution time 0.240259 seconds, #execs 1
+WRITE time 0.0249645 seconds, #execs 16
+Maximal number of simultaneously allocated ciphertexts 23
+
+real  0m4.694s
+user  0m4.601s
+sys 0m0.092s
+Output decryption
+8
+```
+So the decrypted result is 8, since the test `hello` performs a simple addition of two integers: 5 and 3!
+
+#### TFHE mode
+
+Running the hello world application with TFHE crypto-system is almost the same in Cingulata.
+Use the following docker command:
 
 ```sh
-git clone https://aur.archlinux.org/yad.git
+docker run -it --rm -v $(pwd):/cingu cingulata:tfhe bash -c "cd build_tfhe/tests/tfhe/hello && bash run.sh"
 ```
 
-Go into the directory containing PKGBUILD, then execute:
+The output after for TFHE mode is more sober but the execution is faster:
+```
+Input encryption
+TFHE key generation
+Homomorphic execution...
 
-```sh
-makepkg -si
+real  0m0.615s
+user  0m0.543s
+sys 0m0.072s
+Output decryption
+8
 ```
 
-## Getting the sources ##
-If you don't have yet installed git, use the following command Debian or Ubuntu :
+If you want to go further and see how you can write and execute a program using Cingulata, check our [tutorial page](tutorial_hello).
 
-```sh
-sudo apt-get install git
-```
-
-or use  the following command for Archlinux :
-
-
-```sh
-sudo pacman -S git
-```
-
-You can clone the Cingulata repository with:
-
-```sh
- git clone https://github.com/CEA-LIST/Cingulata.git
-```
-After you retrieved Cingulata sources (with git) in Cingulata directory, you have to install the submodule [CinguParam](https://github.com/CEA-LIST/CinguParam/wiki) which contains paramset database and permits to update it easily.
-
-* Go into 'Cingulata' directory to install [CinguParam](https://github.com/CEA-LIST/CinguParam/wiki) submodule:
-
-```sh
-git submodule update --init
-```
-
-
-
-## Update the sources
-
-To incorporate changes from Cingulata repository, type:
-
-```sh
-git pull
-```
-
-
-## Compilation ##
-
-* Make a new directory named 'build':
-
-```sh
-cd Cingulata
-mkdir build
-```
-
-* In the build folder, execute and compile:
-
-```sh
-cd build/
-cmake ..
-make
-```
-
-
-This process builds the utility executables for generating keys, helper, packing encryption and decryption as well as the executable dyn_omp for the runtime.
-
-### Default values
+## Cingulata B/FV mode -- default security values
 
  * BKZ reduction model cost defaults to bkz_sieve.
  * Required minimum security defaults to 128.
 
-These values are CMake cache entries. You can modify them, in this way:
-
-```sh
-cmake .. -DMIN_SECU=192 -DMODEL=bkz_enum
-```
+These values are CMake cache entries.
+Use instruction `cmake -DUSE_BFV=ON -DMIN_SECU=192 -DMODEL=bkz_enum .. ` instead of `cmake -DUSE_BFV=ON ..` in Cingulata B/FV dockerfile `Dockerfile.bfv` to change security level.
 
 Database values are given at:
 https://github.com/CEA-LIST/CinguParam/wiki#database-values
 
 
-## selectParams.sh
+### selectParams.sh
 
 * Location: runtime/fhe\_fv/script/
 * Usage: The script is called during build phase.
-* Goal: It permits to employ a parameter set in the database suited for three constraints:
+* Goal: It searches for a parameter set in the database suited for three constraints:
 
   * multiplicative depth
   * BKZ reduction model cost
@@ -184,7 +168,7 @@ https://github.com/CEA-LIST/CinguParam/wiki#database-values
 
 ### Default value
 There are two modes of selection : static (default value) and interactive. Both are described below.
-The mode is hardcoded in selectParams.sh.
+The mode is hard-coded in selectParams.sh.
 You can modify it manually.
 
 ### Static mode
@@ -201,64 +185,3 @@ It picks a parameter set into it. If the list is empty, it switches to the inter
 If no parameter set is found with given constraints, it lets the user select with yad tool, a parameter set in the database. It is flexible, the user can modify the three constraints.
 
 Additionally, it permits the database to be updated using the HEAD commit of the LWE-Estimator, if new version is available.
-
-
-## Run a test ##
-Congratulations! If you arrived at this point, you successfully installed Cingulata and are ready to take at look at our examples for using it. Their input codes and the running shells are all situated in the tests/ directory.
-
-
-Let suppose now that you want to run your first test 'hello' and you are in 'Cingulata' directory. In order to do so, you should go to the corresponding directory from build/tests/:
-
-```sh
-cd build/tests/hello/
-```
-To execute (on Ubuntu, Debian or Archlinux):
-
-```sh
-bash run.sh
-```
-If all went well, you should obtain an execution trace similar to the one below:
-
-```sh
-FHE key generation
-0.07user 0.05system 0:00.13elapsed 97%CPU (0avgtext+0avgdata 10744maxresident)k
-0inputs+1848outputs (0major+1515minor)pagefaults 0swaps
-Input encryption
-Command line arguments:
-FHE parameters file fhe_params.xml
-Public key file fhe_key.pk
-Encrypting message [0] into file input/i_2.ct
-Encrypting message [0] into file input/i_3.ct
-Encrypting message [0] into file input/i_4.ct
-Encrypting message [0] into file input/i_5.ct
-Encrypting message [0] into file input/i_6.ct
-Encrypting message [1] into file input/i_7.ct
-Encrypting message [0] into file input/i_8.ct
-Encrypting message [1] into file input/i_9.ct
-Encrypting message [0] into file input/i_10.ct
-Encrypting message [0] into file input/i_11.ct
-Encrypting message [0] into file input/i_12.ct
-Encrypting message [0] into file input/i_13.ct
-Encrypting message [0] into file input/i_14.ct
-Encrypting message [0] into file input/i_15.ct
-Encrypting message [1] into file input/i_16.ct
-Encrypting message [1] into file input/i_17.ct
-Homomorphic execution...
-Total execution time 3.73003 seconds
-READ time 0.00483061 seconds, #execs 16
-COPY time 0.0123769 seconds, #execs 109
-XOR gates execution time 0.00137759 seconds, #execs 11
-NOT gates execution time 0.000926291 seconds, #execs 26
-AND gates execution time 2.05276 seconds, #execs 40
-OR gates execution time 1.64261 seconds, #execs 32
-WRITE time 0.00259171 seconds, #execs 8
-Maximal number of simultaneously allocated ciphertexts 20
-3.73user 0.00system 0:03.73elapsed 100%CPU (0avgtext+0avgdata 30600maxresident)k
-0inputs+3008outputs (0major+7116minor)pagefaults 0swaps
-Output decryption
-8
-
-```
-So the decrypted result is 8, since the test 'hello' performs a simple addition of two integers: 5 and 3!
-
-If you want to go further and see how you can write, parameter and execute a program using Cingulata, check our [tutorial page](tutorial_hello).
