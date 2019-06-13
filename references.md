@@ -1,6 +1,6 @@
 # FHE-related publications authored or co-authored by members of CEA-LIST crypto group
 
-* S. Carpov, M. Izabachène, V. Mollimard, "New Techniques for Multi-value Input Homomorphic Evaluation and Applications", 2019 Cryptographers’ Track at the RSA Conference.
+* S. Carpov, M. Izabachène, V. Mollimard, "New Techniques for Multi-value Input Homomorphic Evaluation and Applications", 2019 Cryptographers’ Track at the RSA Conference (https://doi.org/10.1007/978-3-030-12612-4_6).
 
 * D. Nokam Kuate, S. Canard and R. Sirdey, "Towards video compression in the encrypted domain: a case-study on the H264 and HEVC macroblock processing pipeline", Proceedings of the 17th International Conference on Cryptology and Network Security, LNCS 11124:109-129, 2018 ([doi:10.1007/978-3-030-00434-7_6](https://doi.org/10.1007/978-3-030-00434-7_6)).
 
