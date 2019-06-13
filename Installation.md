@@ -8,13 +8,15 @@ For more details about docker and its installation steps refer to [docker instal
 ## Cingulata with B/FV backend compilation ##
 
 Build a docker image with packages required for Cingulata in B/FV mode build:
-
-`docker build -t cingulata:bfv -f Dockerfile.bfv --build-arg uid=$(id -u) .`
+```sh
+docker build -t cingulata:bfv -f Dockerfile.bfv --build-arg uid=$(id -u) .
+```
 
 Create a container from `cingulata:bfv` image with current folder as a docker volume
   and run it with no command:
-
-`docker run -it --rm -v $(pwd):/cingu cingulata:bfv`
+```sh
+docker run -it --rm -v $(pwd):/cingu cingulata:bfv
+```
 
 The default command of this docker image compiles Cingulata and all its tests.
 So each time you modify Cingulata code you should call this command to recompile the changes.
@@ -59,9 +61,10 @@ docker run -it --rm -v $(pwd):/cingu cingulata:bfv bash -c "cd build_bfv/tests/b
 
 Or...
 
-You can enter the docker containter:
-
-`docker run -it --rm -v $(pwd):/cingu cingulata:bfv bash`
+You can enter the docker container:
+```sh
+docker run -it --rm -v $(pwd):/cingu cingulata:bfv bash
+```
 
 You should go to the corresponding directory from `build_bfv/tests/bfv`:
 ```sh
@@ -182,6 +185,6 @@ It picks a parameter set into it. If the list is empty, it switches to the inter
 
 ### Interactive mode
 
-If no parameter set is found with given constraints, it lets the user select with yad tool, a parameter set in the database. It is flexible, the user can modify the three constraints.
+If no parameter set is found with given constraints, it lets the user select with `yad` tool, a parameter set in the database. It is flexible, the user can modify the three constraints.
 
 Additionally, it permits the database to be updated using the HEAD commit of the LWE-Estimator, if new version is available.
