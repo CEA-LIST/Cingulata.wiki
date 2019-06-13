@@ -1,5 +1,17 @@
 # FHE-related publications authored or co-authored by members of CEA-LIST crypto group
 
+* S. Carpov, M. Izabachène, V. Mollimard, "New Techniques for Multi-value Input Homomorphic Evaluation and Applications", 2019 Cryptographers’ Track at the RSA Conference.
+
+* D. Nokam Kuate, S. Canard and R. Sirdey, "Towards video compression in the encrypted domain: a case-study on the H264 and HEVC macroblock processing pipeline", Proceedings of the 17th International Conference on Cryptology and Network Security, LNCS 11124:109-129, 2018 ([doi:10.1007/978-3-030-00434-7_6](https://doi.org/10.1007/978-3-030-00434-7_6)).
+
+* J. Cathébras, A. Carbon, P. Milder, R. Sirdey and N. Ventroux, "Data flow oriented hardware design of RNS-based polynomial multiplication for SHE acceleration", IACR Transactions on Cryptographic Hardware and Embedded Systems, 3:69:88, 2018 ( [doi:10.13154/tches.v2018.i3.69-88](https://doi.org/10.13154/tches.v2018.i3.69-88)).
+
+* A. Canteaut, S. Carpov, C. Fontaine, T. Lepoint, M. Naya-Plasencia, P. Paillier and R. Sirdey, "Stream ciphers: a practical solution for efficient homomorphic-ciphertext compression", Journal of Cryptology 31:885–916, 2018 ([doi:10.1007/s00145-017-9273-9](https://doi.org/10.1007/s00145-017-9273-9)).
+
+* K. Singh, R. Sirdey and S. Carpov, "Practical personalized genomics in the encrypted domain", Proceedings of the 3rd IEEE International Conference on Fog and Edge Mobile Computing, pp. 139-146, 2018 ([doi:10.1109/FMEC.2018.8364056](https://doi.org/10.1109/FMEC.2018.8364056)).
+
+* O. Stan, M.-H. Zayani, R. Sirdey, A. Ben Hamida, A. Ferreira Leite and M. Mziou-Sellami, "A new crypto-classifier service for energy efficiency in smart cities", Proceedings of the 7th International Conference on Smart Cities and Green ICT Systems, pp. 78-88, 2018 ([doi:10.5220/0006697500780088](http://dx.doi.org/10.5220/0006697500780088)).
+
 * K. Singh, R. Sirdey and S. Carpov, "Practical personalized genomics in the encrypted domain", 2018 Third International Conference on Fog and Mobile Edge Computing (FMEC), Barcelona, Spain, 2018, pp. 139-146.
 
 * I. Chillotti, M. Georgieva and N. Gama and M. Izabachène, “Improving TFHE: faster packed homomorphic operations and efficient circuit bootstrapping”, Proceedings of Asiacrypt’17, LNCS 10624, pp. 377-408, 2017 ([DOI](https://doi.org/10.1007/978-3-319-70694-8_14), [Cryptology ePrint](https://eprint.iacr.org/2017/430)).
@@ -28,4 +40,4 @@
 
 * S. Carpov, P. Dubrulle, R. Sirdey, "Armadillo: a compilation chain for privacy preserving applications", Proceedings of the 10th ACM Symposium on Information, Computer and Communications Security (3rd International Workshop on Security in Cloud Computing), pp. 13-19, 2015 ([DOI](https://doi.org/10.1145/2732516.2732520), [Cryptology ePrint](https://eprint.iacr.org/2014/988)).
 
-Last update: December 2017.
+Last update: June 2019.

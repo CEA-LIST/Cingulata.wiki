@@ -1,19 +1,42 @@
 # Cingulata #
 Cingulata (pronounced "tchingulata") is a open-source compiler toolchain and runtime environnement (RTE) for running C++ programs over encrypted data by means of Fully Homomorphic Encryption (FHE) techniques. It is (so far) primarily developed by [CEA LIST](http://www-list.cea.fr/en/) but its development is open to community contributors.
 
-Formerly known as Armadillo, Cingulata provides some very nice features for harnessing the power of FHE computations:
+Formerly known as Armadillo, Cingulata provides some very nice features for harnessing the power of FHE computations.
 
-1. A high-level C++ programming interface for writing applications running on encrypted data
-2. Some optimization modules dedicated to reduce the size and the multiplicative depth of applications Boolean circuits.
-3. A parallel runtime environment allowing to execute those Boolean circuits using different FHE schemes.
+*  A high-level C++ programming interface for writing applications running on encrypted data.
+
+Two execution modes are supported (depending on the target cryptosystem):
+
+A. In an offline mode (compiled) Cingulata provides: 
+*  Some optimization modules dedicated to reduce the size and the multiplicative depth of applications Boolean circuits.
+*  Automatic interfacing with [lwe-estimator](https://bitbucket.org/malb/lwe-estimator) for secure FHE parameter generation.
+*  A parallel runtime environment allowing to execute those Boolean circuits using different FHE schemes.
+
+B. In an online mode (on-the-fly execution):
+*  The C++ input application is directly executed over a low-level implementation of the target cryptosystem.
+
+At present, the offline mode is dedicated to somewhat homomorphic schemes (in-house B/FV implementation) and the online one to fully homomorphic schemes (TFHE library).
 
 ![cingulata_modular_view.png](deco/cingulata_modular_view.png)
 
-In its current form, the Cingulata front-end transforms input code written in C++ into an equivalent Boolean circuit representation (a Boolean circuit is made of logical AND and XOR gates). The middle-end layer optimizes the Boolean circuit produced by the front-end using [ABC](http://people.eecs.berkeley.edu/~alanmi/abc/), an open-source tool used for hardware synthesis. Finally, the optimized circuit is executed dynamically on encrypted data using different FHE schemes.
+In the compiled mode, the Cingulata front-end transforms input code written in C++ into an equivalent Boolean circuit representation (a Boolean circuit is made of logical AND and XOR gates). The middle-end layer optimizes the Boolean circuit produced by the front-end using [ABC](http://people.eecs.berkeley.edu/~alanmi/abc/), an open-source tool used for hardware synthesis. Finally, the optimized circuit is executed dynamically on encrypted data using different FHE schemes.
 
-For the first release, the available FHE library is a custom implementation of [Fan-Vercauteren](https://eprint.iacr.org/2012/144) original cryptosystem (without the bootstrapping step).
+For this release, the available FHE libraries are:
+1. A custom implementation of [Fan-Vercauteren](https://eprint.iacr.org/2012/144) original cryptosystem (without the bootstrapping step).
+2. The [TFHE](https://github.com/tfhe/tfhe) library in gate boostrapping mode.
 
 ## Headlight ##
+
+*Jun. 2019*
+
+Cingulata now supports the [TFHE](https://github.com/tfhe/tfhe) library with an on-the-fly single-core execution mode, which is a first step in the support of that cryptosystem.
+For the moment, only one [test case](tests/tfhe/hello) shows how to use it (more to come soon).
+
+Also, we have introduced a common interface for homomorphic libraries.
+In a next more integrated release, we will add circuit optimization scripts dedicated to TFHE.
+
+
+*Dec. 2018* 
 
 Cingulata is now automatically interfaced with the [lwe-estimator](https://bitbucket.org/malb/lwe-estimator) via its [CinguParam submobule](https://github.com/CEA-LIST/CinguParam) to follow new cryptanalysis results when estimating BFV parameters security (however, note that better security generally comes at higher computing costs, just like greater powers come with greater responsibilities :smile:).
 
@@ -27,7 +50,9 @@ All application examples along with a short description for each test are locate
 Also you may want to look at our [tutorial page](tutorial_hello) for writing, executing and testing your first program with Cingulata.
 
 ## Roadmap ##
-This the first open-source version of the toolchain and we are more than willing to make it live and extend it with further developments. Besides adding as much example programs as possible, the top of our to do list is writing additional backends for other (low-level) FHE librairies, particular for [TFHE](https://github.com/tfhe/tfhe) (planned mid-2017) and [SEAL](http://sealcrypto.org/).
+This is v1.5 version of the open-source toolchain which now supports the [TFHE](https://github.com/tfhe/tfhe) cryptosystem.
+We are still more than willing to make it live and extend it with further developments.
+Besides adding as much example programs as possible, the top of our to do list is writing additional backends for other (low-level) FHE librairies, in particular for [SEAL](http://sealcrypto.org/).
 
 Our list of [publications](references) also gives a glimpse at some of the things to come...
 
