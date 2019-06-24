@@ -30,7 +30,7 @@ For this release, the available FHE libraries are:
 *Jun. 2019*
 
 Cingulata now supports the [TFHE](https://github.com/tfhe/tfhe) library with an on-the-fly single-core execution mode, which is a first step in the support of that cryptosystem.
-For the moment, only one [test case](tests/tfhe/hello) shows how to use it (more to come soon).
+For the moment, only one [test case](https://github.com/CEA-LIST/Cingulata/tree/master/tests/tfhe/hello) shows how to use it (more to come soon).
 
 Also, we have introduced a common interface for homomorphic libraries.
 In a next more integrated release, we will add circuit optimization scripts dedicated to TFHE.
