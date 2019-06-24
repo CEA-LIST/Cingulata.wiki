@@ -4,7 +4,7 @@ A docker file is provided to ease the installation of Cingulata.
 The following steps suppose that you have a functional docker installation.
 For more details about docker and its installation steps refer to [docker install](https://docs.docker.com/install).
 
-# Compilatation
+# Compilation
 
 ## Cingulata with B/FV backend
 
