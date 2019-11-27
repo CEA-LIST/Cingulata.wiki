@@ -27,6 +27,12 @@ For this release, the available FHE libraries are:
 
 ## Headlight ##
 
+*Nov. 2019*
+
+Work in progress on making parallel execution back-end available for all supported cryptosystems and beyond.
+The [parallel_bit_exec](/CEA-LIST/Cingulata/tree/parallel_bit_exec)  branch contains a new posix cryptosystem-independent Boolean circuit execution back-end.
+For the moment the engine supports only the BFV library, TFHE coming soon.
+
 *Jun. 2019*
 
 Cingulata now supports the [TFHE](https://github.com/tfhe/tfhe) library with an on-the-fly single-core execution mode, which is a first step in the support of that cryptosystem.
