@@ -22,9 +22,9 @@
 
 * I. Chillotti, M. Georgieva and N. Gama and M. Izabachène, “Improving TFHE: faster packed homomorphic operations and efficient circuit bootstrapping”, Proceedings of Asiacrypt’17, LNCS 10624, pp. 377-408, 2017 ([DOI](https://doi.org/10.1007/978-3-319-70694-8_14), [Cryptology ePrint](https://eprint.iacr.org/2017/430)).
 
-* S. Canard, S. Carpov, D. Nokam Kuate and R. Sirdey, "Running compression algorithms in the encrypted domain: a case-study on the homomorphic execution of RLE", Proceedings of Privacy, Security and Trust, 2017 ([Cryptology ePrint](https://eprint.iacr.org/2017/392)).
+* S. Canard, S. Carpov, D. Nokam Kuate and R. Sirdey, "Running compression algorithms in the encrypted domain: a case-study on the homomorphic execution of RLE", Proceedings of Privacy, Security and Trust, 2017 ([DOI](https://doi.org/10.1109/PST.2017.00041), [Cryptology ePrint](https://eprint.iacr.org/2017/392)).
 
-* S. Carpov, S. Aubry and R. Sirdey, "A multi-start heuristic for multiplicative depth minimization of boolean circuits", Proceedings of the 28th International Workshop on Combinatorial Algorithms, 2017 ([Cryptology ePrint](https://eprint.iacr.org/2017/483)).
+* S. Carpov, S. Aubry and R. Sirdey, "A multi-start heuristic for multiplicative depth minimization of boolean circuits", Proceedings of the 28th International Workshop on Combinatorial Algorithms, 2017 ([DOI](https://doi.org/10.1007/978-3-319-78825-8_23), [Cryptology ePrint](https://eprint.iacr.org/2017/483)).
 
 * J. Cathébras, A. Carbon, R. Sirdey and N. Ventroux, "An analysis of FV parameters impact towards its hardware acceleration", Proceedings of WAHC’17, LNCS 10323, pp. 91-106, 2017 ([DOI](https://doi.org/10.1007/978-3-319-70278-0_6), [Cryptology ePrint](https://eprint.iacr.org/2017/246)).
 
