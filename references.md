@@ -1,6 +1,6 @@
 # FHE-related publications authored or co-authored by members of CEA-LIST crypto group
 
-* P. Aubry, S. Carpov and R. Sirdey, "Faster homomorphic encryption is not enough: improved heuristic for multiplicative depth minimization of boolean circuits", 2020 Cryptographers' Track at the RSA Conference (to appear).
+* P. Aubry, S. Carpov and R. Sirdey, "Faster homomorphic encryption is not enough: improved heuristic for multiplicative depth minimization of boolean circuits", 2020 Cryptographers' Track at the RSA Conference (to appear, [Cryptology ePrint](https://eprint.iacr.org/2019/963)).
 
 * M. Izabachène, R. Sirdey and M. Zuber, "Practical fully homomorphic encryption for fully masked neural networks", Proceedings of the 18th International Conference on Cryptology and Network Security, 24-36, LNCS 11829, 2019 ([DOI](https://doi.org/10.1007/978-3-030-31578-8_2)).
 
