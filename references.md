@@ -1,5 +1,11 @@
 # FHE-related publications authored or co-authored by members of CEA-LIST crypto group
 
+* P. Aubry, S. Carpov and R. Sirdey, "Faster homomorphic encryption is not enough: improved heuristic for multiplicative depth minimization of boolean circuits", 2020 Cryptographers' Track at the RSA Conference (to appear).
+
+* M. Izabachène, R. Sirdey and M. Zuber, "Practical fully homomorphic encryption for fully masked neural networks", Proceedings of the 18th International Conference on Cryptology and Network Security, 24-36, LNCS 11829, 2019 (https://doi.org/10.1007/978-3-030-31578-8_2).
+
+* O. Stan, M.-H. Zayani, R. Sirdey, A. Ben Hamida, M. Mziou-Sellami and A. Ferreira Leite, "A SaaS implementation of a new generic crypto-classifier service for secure energy efficiency in Smart Cities", In Smart Cities, Green Technologies and Intelligent Transport Systems, pp. 90-115, 2019 (https://doi.org/10.1007/978-3-030-26633-2_5).
+
 * S. Carpov, M. Izabachène, V. Mollimard, "New Techniques for Multi-value Input Homomorphic Evaluation and Applications", 2019 Cryptographers’ Track at the RSA Conference (https://doi.org/10.1007/978-3-030-12612-4_6).
 
 * D. Nokam Kuate, S. Canard and R. Sirdey, "Towards video compression in the encrypted domain: a case-study on the H264 and HEVC macroblock processing pipeline", Proceedings of the 17th International Conference on Cryptology and Network Security, LNCS 11124:109-129, 2018 ([doi:10.1007/978-3-030-00434-7_6](https://doi.org/10.1007/978-3-030-00434-7_6)).
@@ -40,4 +46,4 @@
 
 * S. Carpov, P. Dubrulle, R. Sirdey, "Armadillo: a compilation chain for privacy preserving applications", Proceedings of the 10th ACM Symposium on Information, Computer and Communications Security (3rd International Workshop on Security in Cloud Computing), pp. 13-19, 2015 ([DOI](https://doi.org/10.1145/2732516.2732520), [Cryptology ePrint](https://eprint.iacr.org/2014/988)).
 
-Last update: June 2019.
+Last update: Dec. 2019.
