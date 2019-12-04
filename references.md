@@ -2,6 +2,8 @@
 
 * P. Aubry, S. Carpov and R. Sirdey, "Faster homomorphic encryption is not enough: improved heuristic for multiplicative depth minimization of boolean circuits", 2020 Cryptographers' Track at the RSA Conference (to appear, [Cryptology ePrint](https://eprint.iacr.org/2019/963)).
 
+* V. Herbet, "Automatize parameter tuning in Ring-Learning-With-Errors-based leveled homomorphic cryptosystem implementations", 2019 ([Cryptology ePrint](https://eprint.iacr.org/2019/1402)).
+
 * M. Izabachène, R. Sirdey and M. Zuber, "Practical fully homomorphic encryption for fully masked neural networks", Proceedings of the 18th International Conference on Cryptology and Network Security, 24-36, LNCS 11829, 2019 ([DOI](https://doi.org/10.1007/978-3-030-31578-8_2)).
 
 * O. Stan, M.-H. Zayani, R. Sirdey, A. Ben Hamida, M. Mziou-Sellami and A. Ferreira Leite, "A SaaS implementation of a new generic crypto-classifier service for secure energy efficiency in Smart Cities", In Smart Cities, Green Technologies and Intelligent Transport Systems, pp. 90-115, 2019 ([DOI](https://doi.org/10.1007/978-3-030-26633-2_5)).
