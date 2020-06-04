@@ -62,6 +62,21 @@ Besides adding as much example programs as possible, the top of our to do list i
 
 Our list of [publications](references) also gives a glimpse at some of the things to come...
 
+## Paper and Citation ##
+
+Initial design of Cingulata is described in [this
+paper](https://doi.org/10.1145/2732516.2732520).
+If you use Cingulata for an academic project, please cite:
+```
+@inproceedings{armadillo,
+  title={Armadillo: a compilation chain for privacy preserving applications},
+  author={Carpov, Sergiu and Dubrulle, Paul and Sirdey, Renaud},
+  booktitle={Proceedings of the 3rd International Workshop on Security in Cloud Computing},
+  pages={13--19},
+  year={2015}
+}
+```
+
 ## License ##
 Cingulata is released under the [CeCILL-C](licenseContent) license, a free software license adapted to both international and French legal matters that is fully compatible with the FSF's GNU/LGPL license.
 
